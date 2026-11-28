@@ -1,31 +1,32 @@
 import type { Balance, CurrencyCode, Transaction } from './wallet'
 
-// CONTRATO PROPUESTO por el front: lookup y transfers todavía no figuran
-// en docs/api.md. Si el back define otra forma, se ajusta solo la capa de servicios.
+// Contrato de docs/api.md del back (versión del 28/11):
+// - GET /api/users/lookup: DISPONIBLE.
+// - POST /api/transfers: contrato definido, EN DESARROLLO (mientras tanto, mock).
 
-// Lo mínimo para confirmar a quién se le transfiere (sin id ni saldos, por privacidad).
+// 200 de GET /api/users/lookup?email= . Nunca trae el id ni otros datos.
 export interface Recipient {
     name: string
     email: string
 }
 
-// Body de POST /api/transfers
+// Body de POST /api/transfers. El back normaliza el email (sin espacios, en minúsculas).
 export interface TransferRequest {
-    recipientEmail: string
+    email: string
     currency: CurrencyCode
     amount: number
 }
 
-// 201 de POST /api/transfers: el movimiento (transfer_out) y el saldo actualizado
-// de la moneda enviada, igual que exchange devuelve { transaction, balances }.
+// 201 de POST /api/transfers, con la misma forma que el depósito:
+// transaction es el transfer_out de quien envía y balance su saldo de esa moneda.
 export interface TransferResult {
     transaction: Transaction
-    balances: Balance[]
+    balance: Balance
 }
 
 export interface TransferService {
-    // GET /api/users/lookup?email=  → 404 si no existe, 422 si es el propio email
+    // 400 si falta el email o es el propio, 404 si no existe, 429 si hay más de 20 búsquedas por minuto
     lookupRecipient: (email: string) => Promise<Recipient>
-    // POST /api/transfers → 422 si no alcanza el saldo o es a uno mismo
+    // 400 datos inválidos o email propio, 404 destinatario inexistente, 422 saldo insuficiente
     transfer: (request: TransferRequest) => Promise<TransferResult>
 }

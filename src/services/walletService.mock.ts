@@ -121,10 +121,10 @@ export const walletServiceMock: WalletService = {
 }
 
 // Transferencia saliente del mock. La usa transferService.mock, que antes
-// valida al destinatario (lookup). Vive acá porque este archivo es el único
-// dueño de los saldos y movimientos del mock. Imita POST /api/transfers
-// (contrato propuesto por el front): 400 monto inválido, 422 saldo insuficiente.
-// El transfer_out va como un depósito saliente: toCurrency/toAmount = lo enviado.
+// valida al destinatario. Vive acá porque este archivo es el único dueño de
+// los saldos y movimientos del mock. Imita POST /api/transfers (docs/api.md):
+// 400 monto inválido, 422 saldo insuficiente. Como en el back, el transfer_out
+// lleva la misma moneda y monto en from* y to* (la moneda no cambia).
 export function transferOutMock(
     currency: CurrencyCode,
     amount: number,
@@ -132,20 +132,20 @@ export function transferOutMock(
 ): TransferResult {
     if (!(amount > 0)) throw new HttpError('El monto debe ser mayor a 0.', 400)
     if (Math.round(amount * 100) > Math.round(balanceOf(currency) * 100)) {
-        throw new HttpError('No tenés saldo suficiente para esta transferencia.', 422)
+        throw new HttpError(`No tenés saldo suficiente en ${currency} para esta transferencia`, 422)
     }
 
     const balance = setBalance(currency, balanceOf(currency) - amount)
     const transaction: Transaction = {
         id: crypto.randomUUID(),
         type: 'transfer_out',
-        fromCurrency: null,
+        fromCurrency: currency,
         toCurrency: currency,
-        fromAmount: null,
+        fromAmount: amount,
         toAmount: amount,
         description,
         createdAt: new Date().toISOString(),
     }
     transactions = [transaction, ...transactions]
-    return { transaction: { ...transaction }, balances: [balance] }
+    return { transaction: { ...transaction }, balance }
 }
