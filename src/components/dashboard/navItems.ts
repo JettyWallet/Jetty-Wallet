@@ -1,4 +1,11 @@
-import { ArrowDownToLine, ArrowLeftRight, History, LayoutGrid, type LucideIcon } from 'lucide-react'
+import {
+    ArrowDownToLine,
+    ArrowLeftRight,
+    ArrowUpRight,
+    History,
+    LayoutGrid,
+    type LucideIcon,
+} from 'lucide-react'
 
 export interface NavItem {
     to: string
@@ -12,5 +19,7 @@ export const NAV_ITEMS: NavItem[] = [
     { to: '/dashboard', label: 'Inicio', icon: LayoutGrid, end: true },
     { to: '/dashboard/deposit', label: 'Depositar', icon: ArrowDownToLine },
     { to: '/dashboard/exchange', label: 'Intercambiar', icon: ArrowLeftRight },
+    // Mismo ícono que el transfer_out en el historial (TransactionItem)
+    { to: '/dashboard/transfer', label: 'Transferir', icon: ArrowUpRight },
     { to: '/dashboard/history', label: 'Historial', icon: History },
 ]
