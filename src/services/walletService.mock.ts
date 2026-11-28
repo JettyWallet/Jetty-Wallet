@@ -10,6 +10,7 @@ import type {
 import { DEPOSIT_MAX } from '../utils/amount'
 import { convertAmount } from '../utils/format'
 import { HttpError } from './httpClient'
+import type { TransferResult } from '../types/transfers'
 
 // Servicio MOCK de la billetera (VITE_USE_MOCK=true): funciona sin backend.
 // El estado vive en memoria: al recargar la página vuelve al inicio.
@@ -117,4 +118,34 @@ export const walletServiceMock: WalletService = {
         transactions = [transaction, ...transactions]
         return { transaction, balances: [from, to] }
     },
+}
+
+// Transferencia saliente del mock. La usa transferService.mock, que antes
+// valida al destinatario (lookup). Vive acá porque este archivo es el único
+// dueño de los saldos y movimientos del mock. Imita POST /api/transfers
+// (contrato propuesto por el front): 400 monto inválido, 422 saldo insuficiente.
+// El transfer_out va como un depósito saliente: toCurrency/toAmount = lo enviado.
+export function transferOutMock(
+    currency: CurrencyCode,
+    amount: number,
+    description: string,
+): TransferResult {
+    if (!(amount > 0)) throw new HttpError('El monto debe ser mayor a 0.', 400)
+    if (Math.round(amount * 100) > Math.round(balanceOf(currency) * 100)) {
+        throw new HttpError('No tenés saldo suficiente para esta transferencia.', 422)
+    }
+
+    const balance = setBalance(currency, balanceOf(currency) - amount)
+    const transaction: Transaction = {
+        id: crypto.randomUUID(),
+        type: 'transfer_out',
+        fromCurrency: null,
+        toCurrency: currency,
+        fromAmount: null,
+        toAmount: amount,
+        description,
+        createdAt: new Date().toISOString(),
+    }
+    transactions = [transaction, ...transactions]
+    return { transaction: { ...transaction }, balances: [balance] }
 }
