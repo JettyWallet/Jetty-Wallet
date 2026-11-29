@@ -6,6 +6,7 @@ import { ExchangePage } from './pages/ExchangePage'
 import { HistoryPage } from './pages/HistoryPage'
 import { LoginPage } from './pages/LoginPage'
 import { RegisterPage } from './pages/RegisterPage'
+import { TransferPage } from './pages/TransferPage'
 import { ProtectedRoute } from './routes/ProtectedRoute'
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
           <Route index element={<DashboardPage />} />
           <Route path="deposit" element={<DepositPage />} />
           <Route path="exchange" element={<ExchangePage />} />
+          <Route path="transfer" element={<TransferPage />} />
           <Route path="history" element={<HistoryPage />} />
         </Route>
       </Route>
