@@ -21,10 +21,12 @@ interface MockRule {
 }
 
 // Se usa la primera regla que coincide, así que el orden importa.
-// Las palabras clave van en minúsculas y sin tildes (se comparan con el texto normalizado).
+// Las palabras clave van en minúsculas y sin tildes (se comparan con el texto normalizado)
+// y son raíces cortas para cubrir las conjugaciones: 'transfi' encuentra "transfiero",
+// 'cambi' encuentra "cambio", "cambiar" e "intercambio".
 const RULES: readonly MockRule[] = [
     {
-        keywords: ['transfer', 'enviar', 'mandar'],
+        keywords: ['transfer', 'transfi', 'enviar', 'mandar'],
         reply: 'Para transferir, entrá a Transferir, escribí el email de otro usuario de Jetty y tocá Buscar. Cuando aparezca su nombre, elegí la moneda y el monto, y confirmá. El dinero sale y llega en la misma moneda.',
     },
     {
@@ -32,7 +34,7 @@ const RULES: readonly MockRule[] = [
         reply: 'Para depositar, entrá a Depositar y elegí la moneda y el monto. Es un depósito simulado: el saldo se actualiza al instante.',
     },
     {
-        keywords: ['intercambi', 'cambiar', 'convert'],
+        keywords: ['cambi', 'convert'],
         reply: 'Para cambiar monedas, entrá a Intercambiar, elegí la moneda de origen y la de destino e ingresá el monto. Se usa la cotización actual y, al confirmar, se actualiza el saldo de las dos monedas.',
     },
     {
@@ -57,7 +59,7 @@ const RULES: readonly MockRule[] = [
     },
 ]
 
-const FALLBACK_REPLY =
+export const FALLBACK_REPLY =
     'Solo puedo ayudarte con el uso de Jetty Wallet: depósitos, intercambios, transferencias, cotizaciones e historial. ¿Qué querés saber?'
 
 // Minúsculas y sin tildes: "Depósito" y "deposito" se tratan igual.
@@ -65,7 +67,8 @@ function normalize(text: string): string {
     return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
 }
 
-function findReply(message: string): string {
+// Exportada solo para los tests (es pura: no espera ni lanza errores).
+export function findReply(message: string): string {
     const text = normalize(message)
     const rule = RULES.find((r) => r.keywords.some((keyword) => text.includes(keyword)))
     return rule ? rule.reply : FALLBACK_REPLY
