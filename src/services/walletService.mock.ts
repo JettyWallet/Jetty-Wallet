@@ -7,8 +7,8 @@ import type {
     UsdRates,
     WalletService,
 } from '../types/wallet'
-import { DEPOSIT_MAX } from '../utils/amount'
-import { convertAmount } from '../utils/format'
+import { depositMax } from '../utils/amount'
+import { convertAmount, formatMoney } from '../utils/format'
 import { HttpError } from './httpClient'
 import type { TransferResult } from '../types/transfers'
 
@@ -73,8 +73,14 @@ export const walletServiceMock: WalletService = {
     async deposit(currency, amount) {
         await wait()
         if (!(amount > 0)) throw new HttpError('El monto debe ser mayor a 0.', 400)
-        if (amount > DEPOSIT_MAX) {
-            throw new HttpError('El máximo por depósito es 1.000.000.', 422)
+        // Igual que el back: el máximo es el equivalente a 1.000.000 USD en la moneda del depósito
+        const max = depositMax(currency, usdRates)
+        if (max === null) throw new HttpError('No hay cotización disponible para esa moneda.', 503)
+        if (Math.round(amount * 100) > Math.round(max * 100)) {
+            throw new HttpError(
+                `El monto máximo por depósito es ${formatMoney(max)} ${currency} (equivale a 1.000.000 USD)`,
+                422,
+            )
         }
 
         const balance = setBalance(currency, balanceOf(currency) + amount)

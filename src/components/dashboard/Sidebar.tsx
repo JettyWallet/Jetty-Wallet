@@ -39,8 +39,17 @@ export function Sidebar() {
                     {user?.name.charAt(0).toUpperCase()}
                 </span>
                 <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold">{user?.name}</p>
-                    <p className="truncate text-xs text-white/60">{user?.email}</p>
+                    <p title={user?.name} className="truncate text-sm font-semibold">{user?.name}</p>
+                    {/* Si no entra completo, el salto cae después de la @ y no a mitad de palabra */}
+                    <p title={user?.email} className="break-words text-xs text-white/60">
+                        {user?.email.split('@')[0]}
+                        {user?.email.includes('@') && (
+                            <>
+                                @<wbr />
+                                {user.email.split('@').slice(1).join('@')}
+                            </>
+                        )}
+                    </p>
                 </div>
                 <button
                     type="button"

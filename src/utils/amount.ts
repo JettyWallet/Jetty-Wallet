@@ -1,5 +1,18 @@
-// Máximo por depósito. Lo valida el backend (422); acá se valida antes para avisar rápido.
-export const DEPOSIT_MAX = 1_000_000
+import type { CurrencyCode, UsdRates } from '../types/wallet'
+
+// El máximo por depósito es el equivalente a 1.000.000 USD (regla del backend, docs/api.md).
+export const DEPOSIT_MAX_USD = 1_000_000
+
+// Máximo de depósito en `currency`: 1.000.000 / usdRates[currency], truncado a 2 decimales.
+// Devuelve null si no hay cotización para esa moneda: en ese caso el front no valida
+// el máximo y decide el backend (responde 503 si tampoco la tiene).
+// Lo valida siempre el backend (422); acá se calcula solo para avisar antes de enviar.
+export function depositMax(currency: CurrencyCode, usdRates: UsdRates): number | null {
+    const rate = currency === 'USD' ? (usdRates.USD ?? 1) : usdRates[currency]
+    if (!rate || !(rate > 0)) return null
+    // El factor mínimo evita que 1599999999.9999998 (error de coma flotante) se trunque a .99
+    return Math.floor((DEPOSIT_MAX_USD / rate) * 100 * (1 + 1e-12)) / 100
+}
 
 export type AmountParse = { ok: true; value: number } | { ok: false; error: string }
 

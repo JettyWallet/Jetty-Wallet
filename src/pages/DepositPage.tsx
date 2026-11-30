@@ -7,7 +7,7 @@ import { FormField } from '../components/ui/FormField'
 import { useDisplayCurrency } from '../hooks/useDisplayCurrency'
 import { useWallet } from '../hooks/useWallet'
 import type { CurrencyCode, DepositResult } from '../types/wallet'
-import { DEPOSIT_MAX, exceeds, parseAmount } from '../utils/amount'
+import { depositMax, exceeds, parseAmount } from '../utils/amount'
 import { CURRENCIES, convertAmount, formatMoney } from '../utils/format'
 
 const cardClass = 'rounded-3xl bg-white p-5 shadow-sm ring-1 ring-navy/5 sm:p-6'
@@ -29,6 +29,8 @@ export function DepositPage() {
 
     const currentBalance = balances.find((b) => b.currency === currency)?.amount
     const parsed = parseAmount(amountText)
+    // null = sin cotización para esta moneda: no se valida el máximo y decide el back
+    const max = depositMax(currency, usdRates)
 
     // Equivalencia en la moneda elegida para el total. Si se deposita en esa misma
     // moneda, se muestra en USD; si las dos son USD, no hay equivalencia que mostrar.
@@ -48,8 +50,8 @@ export function DepositPage() {
             setFieldError(parsed.error)
             return
         }
-        if (exceeds(parsed.value, DEPOSIT_MAX)) {
-            setFieldError(`El máximo por depósito es ${formatMoney(DEPOSIT_MAX)} ${currency}.`)
+        if (max !== null && exceeds(parsed.value, max)) {
+            setFieldError(`El máximo por depósito es ${formatMoney(max)} ${currency}.`)
             return
         }
         setFieldError(null)
@@ -132,7 +134,9 @@ export function DepositPage() {
                         disabled={submitting}
                     />
                     <p className="mt-2 text-xs text-navy/60">
-                        Máximo {formatMoney(DEPOSIT_MAX)} por depósito. Hasta 2 decimales.
+                        {max !== null &&
+                            `Máximo ${CURRENCIES[currency].symbol} ${formatMoney(max)} ${currency} por depósito. `}
+                        Hasta 2 decimales.
                         {currentBalance !== undefined &&
                             ` Saldo actual: ${CURRENCIES[currency].symbol} ${formatMoney(currentBalance)} ${currency}.`}
                     </p>
