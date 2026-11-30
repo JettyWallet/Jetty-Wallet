@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { DashboardLayout } from './components/dashboard/DashboardLayout'
+import { AssistantPage } from './pages/AssistantPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { DepositPage } from './pages/DepositPage'
 import { ExchangePage } from './pages/ExchangePage'
@@ -22,6 +23,7 @@ function App() {
           <Route path="exchange" element={<ExchangePage />} />
           <Route path="transfer" element={<TransferPage />} />
           <Route path="history" element={<HistoryPage />} />
+          <Route path="assistant" element={<AssistantPage />} />
         </Route>
       </Route>
 

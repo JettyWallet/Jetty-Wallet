@@ -1,6 +1,7 @@
+import { Link } from 'react-router-dom'
 import { Sparkles } from 'lucide-react'
 
-// Entrada al chatbot (Gemini, Sprint 2). Por ahora es solo la tarjeta de acceso.
+// Entrada al chatbot (Gemini, Sprint 2): lleva a la pantalla del asistente.
 export function AssistantCard() {
     return (
         <section
@@ -14,18 +15,16 @@ export function AssistantCard() {
                 <div>
                     <h2 className="font-bold">Asistente Jetty</h2>
                     <p className="text-sm text-navy/70">
-                        Preguntale cuándo conviene cambiar tus monedas o cómo viene tu mes.
+                        Preguntale cómo depositar, cambiar monedas o transferir en Jetty.
                     </p>
                 </div>
             </div>
-            <button
-                type="button"
-                disabled
-                title="Disponible en el Sprint 2"
-                className="rounded-xl bg-navy px-5 py-3 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-60"
+            <Link
+                to="/dashboard/assistant"
+                className="rounded-xl bg-navy px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-navy/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
             >
-                Próximamente
-            </button>
+                Abrir asistente
+            </Link>
         </section>
     )
 }
