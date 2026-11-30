@@ -26,6 +26,7 @@ export type TransferAction =
     | { type: 'TRANSFER_START' }
     | { type: 'TRANSFER_SUCCESS'; result: TransferResult }
     | { type: 'TRANSFER_FAILURE'; error: string }
+    | { type: 'TRANSFER_ERROR_CLEAR' }
     | { type: 'RESET' }
 
 export const initialTransferState: TransferState = {
@@ -81,6 +82,12 @@ export function transferReducer(state: TransferState, action: TransferAction): T
             // Se conserva el destinatario para poder corregir el monto y reintentar.
             if (state.transferStatus !== 'submitting') return state
             return { ...state, transferStatus: 'error', transferError: action.error }
+
+        case 'TRANSFER_ERROR_CLEAR':
+            // El usuario editó el monto o la moneda: el error del intento anterior ya no aplica.
+            // Se conserva el destinatario.
+            if (state.transferStatus !== 'error') return state
+            return { ...state, transferStatus: 'idle', transferError: null }
 
         case 'RESET':
             return initialTransferState

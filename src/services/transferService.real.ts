@@ -14,13 +14,13 @@ const toTransaction = (t: Transaction): Transaction => ({
 const toBalance = (b: Balance): Balance => ({ ...b, amount: Number(b.amount) })
 
 export const transferServiceReal: TransferService = {
-    // GET /api/users/lookup (DISPONIBLE). El email va encodeado en la URL,
+    // GET /api/users/lookup. El email va encodeado en la URL,
     // como pide docs/api.md: así un "+" o un espacio no rompen la búsqueda.
     async lookupRecipient(email) {
         return request<Recipient>(`/users/lookup?email=${encodeURIComponent(email.trim())}`)
     },
 
-    // POST /api/transfers (EN DESARROLLO en el back: hasta que esté, responde 404).
+    // POST /api/transfers.
     async transfer(body) {
         const result = await request<TransferResult>('/transfers', { method: 'POST', body })
         return { transaction: toTransaction(result.transaction), balance: toBalance(result.balance) }

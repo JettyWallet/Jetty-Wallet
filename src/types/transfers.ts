@@ -1,8 +1,8 @@
 import type { Balance, CurrencyCode, Transaction } from './wallet'
 
 // Contrato de docs/api.md del back (versión del 28/11):
-// - GET /api/users/lookup: DISPONIBLE.
-// - POST /api/transfers: contrato definido, EN DESARROLLO (mientras tanto, mock).
+// - GET /api/users/lookup: disponible.
+// - POST /api/transfers: disponible.
 
 // 200 de GET /api/users/lookup?email= . Nunca trae el id ni otros datos.
 export interface Recipient {
