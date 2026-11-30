@@ -25,6 +25,7 @@ export function TransferPage() {
         transferError,
         searchRecipient,
         clearRecipient,
+        clearTransferError,
         transfer,
         reset,
     } = useTransfer()
@@ -33,6 +34,8 @@ export function TransferPage() {
     const [currency, setCurrency] = useState<CurrencyCode>('USD')
     const [amountText, setAmountText] = useState('')
     const [fieldError, setFieldError] = useState<string | null>(null)
+    // Error del propio formulario (email vacío): se frena antes de llamar al back
+    const [emailError, setEmailError] = useState<string | null>(null)
 
     const available = balances.find((b) => b.currency === currency)?.amount ?? 0
     const parsed = parseAmount(amountText)
@@ -43,6 +46,12 @@ export function TransferPage() {
     // nunca en cada tecla: el back limita a 20 búsquedas por minuto.
     function search() {
         if (lookupStatus !== 'idle' && lookupStatus !== 'error') return
+        // Con el email vacío el back responde 400, pero la búsqueda igual cuenta para el límite
+        if (emailText.trim() === '') {
+            setEmailError('Ingresá un email.')
+            return
+        }
+        setEmailError(null)
         void searchRecipient(emailText)
     }
 
@@ -58,6 +67,7 @@ export function TransferPage() {
     // Si se edita el email, el destinatario mostrado ya no vale: hay que buscar de nuevo.
     function handleEmailChange(value: string) {
         setEmailText(value)
+        setEmailError(null)
         if (lookupStatus !== 'idle') clearRecipient()
     }
 
@@ -81,6 +91,7 @@ export function TransferPage() {
         setEmailText('')
         setAmountText('')
         setFieldError(null)
+        setEmailError(null)
     }
 
     if (transferStatus === 'success' && result) {
@@ -158,7 +169,7 @@ export function TransferPage() {
                     value={emailText}
                     onChange={(e) => handleEmailChange(e.target.value)}
                     onBlur={handleEmailBlur}
-                    error={lookupError ?? undefined}
+                    error={emailError ?? lookupError ?? undefined}
                     disabled={submitting}
                 />
                 {lookupStatus !== 'found' && (
@@ -189,6 +200,7 @@ export function TransferPage() {
                         onChange={(next) => {
                             setCurrency(next)
                             setFieldError(null)
+                            clearTransferError()
                         }}
                         disabled={submitting}
                     />
@@ -204,6 +216,7 @@ export function TransferPage() {
                             onChange={(e) => {
                                 setAmountText(e.target.value)
                                 setFieldError(null)
+                                clearTransferError()
                             }}
                             error={fieldError ?? undefined}
                             disabled={submitting}

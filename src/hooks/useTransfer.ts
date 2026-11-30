@@ -68,8 +68,11 @@ export function useTransfer() {
         [state, refresh],
     )
 
+    // El usuario editó el monto o la moneda: se borra el error que devolvió el back.
+    const clearTransferError = useCallback(() => dispatch({ type: 'TRANSFER_ERROR_CLEAR' }), [])
+
     // "Hacer otra transferencia": vuelve al inicio.
     const reset = useCallback(() => dispatch({ type: 'RESET' }), [])
 
-    return { ...state, searchRecipient, clearRecipient, transfer, reset }
+    return { ...state, searchRecipient, clearRecipient, clearTransferError, transfer, reset }
 }

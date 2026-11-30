@@ -95,3 +95,26 @@ describe('transferReducer: envío', () => {
         expect(next.recipient).toEqual(ana)
     })
 })
+describe('transferReducer: limpiar el error del envío', () => {
+    const failed = (): TransferState => {
+        let s = transferReducer(initialTransferState, { type: 'LOOKUP_START', email: 'ana@jetty.com' })
+        s = transferReducer(s, { type: 'LOOKUP_SUCCESS', email: 'ana@jetty.com', recipient: { name: 'Ana', email: 'ana@jetty.com' } })
+        s = transferReducer(s, { type: 'TRANSFER_START' })
+        return transferReducer(s, { type: 'TRANSFER_FAILURE', error: 'No tenés saldo suficiente en USD para esta transferencia' })
+    }
+
+    it('TRANSFER_ERROR_CLEAR borra el error y conserva el destinatario', () => {
+        const next = transferReducer(failed(), { type: 'TRANSFER_ERROR_CLEAR' })
+        expect(next.transferError).toBeNull()
+        expect(next.transferStatus).toBe('idle')
+        expect(next.recipient?.email).toBe('ana@jetty.com')
+        expect(next.lookupStatus).toBe('found')
+    })
+
+    it('no toca nada si no había error (ni interrumpe un envío en curso)', () => {
+        let s = failed()
+        s = transferReducer(s, { type: 'TRANSFER_ERROR_CLEAR' })
+        s = transferReducer(s, { type: 'TRANSFER_START' })
+        expect(transferReducer(s, { type: 'TRANSFER_ERROR_CLEAR' })).toBe(s)
+    })
+})
