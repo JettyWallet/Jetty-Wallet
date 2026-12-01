@@ -18,10 +18,9 @@ export function Sidebar() {
                         to={to}
                         end={end}
                         className={({ isActive }) =>
-                            `flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition ${
-                                isActive
-                                    ? 'bg-turquoise text-navy'
-                                    : 'text-white/70 hover:bg-white/10 hover:text-white'
+                            `flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition ${isActive
+                                ? 'bg-turquoise text-navy'
+                                : 'text-white/70 hover:bg-white/10 hover:text-white'
                             }`
                         }
                     >
@@ -31,34 +30,36 @@ export function Sidebar() {
                 ))}
             </nav>
 
-            <div className="flex items-center gap-3 rounded-2xl bg-white/10 p-3">
-                <span
-                    aria-hidden="true"
-                    className="grid size-10 shrink-0 place-items-center rounded-full bg-coral font-bold text-navy"
-                >
-                    {user?.name.charAt(0).toUpperCase()}
-                </span>
-                <div className="min-w-0 flex-1">
-                    <p title={user?.name} className="truncate text-sm font-semibold">{user?.name}</p>
-                    {/* Si no entra completo, el salto cae después de la @ y no a mitad de palabra */}
-                    <p title={user?.email} className="break-words text-xs text-white/60">
-                        {user?.email.split('@')[0]}
-                        {user?.email.includes('@') && (
-                            <>
-                                @<wbr />
-                                {user.email.split('@').slice(1).join('@')}
-                            </>
-                        )}
-                    </p>
+            <div className="rounded-2xl bg-white/10 px-3 py-2">
+                <div className="flex items-center gap-2.5">
+                    <span
+                        aria-hidden="true"
+                        className="grid size-8 shrink-0 place-items-center rounded-full bg-coral text-sm font-bold text-navy"
+                    >
+                        {user?.name.charAt(0).toUpperCase()}
+                    </span>
+                    {/* Nombre y email siempre completos: si no entran, saltan de renglón */}
+                    <div className="min-w-0 flex-1">
+                        <p className="break-words text-sm font-semibold">{user?.name}</p>
+                        {/* Si el email no entra, el salto cae después de la @ y no a mitad de palabra */}
+                        <p className="break-words text-xs text-white/60">
+                            {user?.email.split('@')[0]}
+                            {user?.email.includes('@') && (
+                                <>
+                                    @<wbr />
+                                    {user.email.split('@').slice(1).join('@')}
+                                </>
+                            )}
+                        </p>
+                    </div>
                 </div>
                 <button
                     type="button"
                     onClick={logout}
-                    aria-label="Cerrar sesión"
-                    title="Cerrar sesión"
-                    className="rounded-lg p-2 text-white/70 transition hover:bg-white/10 hover:text-white"
+                    className="mt-1.5 flex w-full items-center justify-center gap-2 rounded-lg px-3 py-1 text-xs font-semibold text-white/80 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-turquoise"
                 >
-                    <LogOut size={18} aria-hidden="true" />
+                    <LogOut size={14} aria-hidden="true" />
+                    Cerrar sesión
                 </button>
             </div>
         </aside>
