@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
 import { BottomNav } from './BottomNav'
+import { FloatingAssistantButton } from './FloatingAssistantButton'
 import { Logo } from './Logo'
 import { Sidebar } from './Sidebar'
 
@@ -26,13 +27,15 @@ export function DashboardLayout() {
                 </button>
             </header>
 
-            <main className="px-5 pb-28 pt-6 lg:ml-64 lg:px-10 lg:pb-10 lg:pt-10">
+            {/* El padding de abajo deja lugar para que el botón flotante no tape el final de la página */}
+            <main className="px-5 pb-40 pt-6 lg:ml-64 lg:px-10 lg:pb-24 lg:pt-10">
                 <div className="mx-auto max-w-5xl">
                     <Outlet />
                 </div>
             </main>
 
             <BottomNav />
+            <FloatingAssistantButton />
         </div>
     )
 }
