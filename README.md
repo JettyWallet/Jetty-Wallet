@@ -144,7 +144,7 @@ El contrato está en `docs/api.md` del repositorio del backend.
 | `GET /api/transactions` | Historial y últimos movimientos | Disponible |
 | `GET /api/users/lookup` | Buscar destinatario por email | Disponible |
 | `POST /api/transfers` | Transferir | Disponible |
-| `POST /api/chat` | Asistente | En desarrollo (PR #30 del backend): hasta que se publique, responde 404 |
+| `POST /api/chat` | Asistente | Disponible |
 
 ## Tests
 
@@ -160,7 +160,7 @@ npm test
 |---|---|---|
 | Navy | `#0b2a4a` | Sidebar, tarjeta de balance, textos |
 | Turquesa | `#19b5a5` | Elemento activo, acciones positivas |
-| Coral | `#ff7a59` | Acciones de venta, alertas |
+| Coral | `#ff7a59` | Alertas y avisos, avatar del usuario, montos salientes |
 | Crema | `#f6f3ec` | Fondo |
 
 Tipografía: Sora. Los colores y la fuente se definen en `src/index.css`.
