@@ -12,7 +12,13 @@ interface MockUser extends User {
 
 // Usuario de prueba: demo@jetty.com / 12345678
 const seedUsers: MockUser[] = [
-    { id: '1', name: 'Usuario Demo', email: 'demo@jetty.com', password: '12345678' },
+    {
+        id: '1',
+        name: 'Usuario Demo',
+        email: 'demo@jetty.com',
+        password: '12345678',
+        createdAt: '2026-11-24T12:00:00.000Z',
+    },
 ]
 
 function readUsers(): MockUser[] {
@@ -60,7 +66,7 @@ function clearSession(): void {
 const wait = (ms = DELAY_MS) => new Promise((resolve) => setTimeout(resolve, ms))
 
 // Nunca devolvemos la contraseña hacia afuera
-const toUser = ({ id, name, email }: MockUser): User => ({ id, name, email })
+const toUser = ({ id, name, email, createdAt }: MockUser): User => ({ id, name, email, createdAt })
 
 function startSession(user: MockUser): User {
     saveSession(user.id)
@@ -83,7 +89,13 @@ export const authServiceMock: AuthService = {
         if (users.some((u) => u.email.toLowerCase() === email.toLowerCase())) {
             throw new HttpError('Ya existe una cuenta con ese correo.', 409)
         }
-        const newUser: MockUser = { id: crypto.randomUUID(), name, email, password }
+        const newUser: MockUser = {
+            id: crypto.randomUUID(),
+            name,
+            email,
+            password,
+            createdAt: new Date().toISOString(),
+        }
         saveUsers([...users, newUser])
         return startSession(newUser)
     },

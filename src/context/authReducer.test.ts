@@ -2,7 +2,12 @@ import { describe, expect, it } from 'vitest'
 import type { User } from '../types/auth'
 import { authReducer, SESSION_EXPIRED_MESSAGE, type AuthState } from './authReducer'
 
-const user: User = { id: '1', name: 'Ana', email: 'ana@jetty.com' }
+const user: User = {
+    id: '1',
+    name: 'Ana',
+    email: 'ana@jetty.com',
+    createdAt: '2026-11-24T12:00:00.000Z',
+}
 
 const authenticated: AuthState = {
     user,

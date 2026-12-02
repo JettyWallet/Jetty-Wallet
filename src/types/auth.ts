@@ -2,6 +2,8 @@ export interface User {
     id: string
     name: string
     email: string
+    // Fecha de registro, ISO 8601 en UTC (el back la devuelve en /me, login y register)
+    createdAt: string
 }
 
 export interface LoginCredentials {

@@ -6,6 +6,7 @@ import { DepositPage } from './pages/DepositPage'
 import { ExchangePage } from './pages/ExchangePage'
 import { HistoryPage } from './pages/HistoryPage'
 import { LoginPage } from './pages/LoginPage'
+import { ProfilePage } from './pages/ProfilePage'
 import { RegisterPage } from './pages/RegisterPage'
 import { TransferPage } from './pages/TransferPage'
 import { ProtectedRoute } from './routes/ProtectedRoute'
@@ -24,6 +25,7 @@ function App() {
           <Route path="transfer" element={<TransferPage />} />
           <Route path="history" element={<HistoryPage />} />
           <Route path="assistant" element={<AssistantPage />} />
+          <Route path="profile" element={<ProfilePage />} />
         </Route>
       </Route>
 
