@@ -19,7 +19,7 @@ const ICONS: Record<TransactionType, LucideIcon> = {
 
 export function RecentActivity({ items, hidden }: { items: Transaction[]; hidden: boolean }) {
     return (
-        <section aria-labelledby="recent-title" className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-navy/5 sm:p-6">
+        <section aria-labelledby="recent-title" className="h-full rounded-3xl bg-white p-5 shadow-sm ring-1 ring-navy/5 sm:p-6">
             <div className="mb-4 flex items-center justify-between">
                 <h2 id="recent-title" className="text-lg font-bold">
                     Últimos movimientos

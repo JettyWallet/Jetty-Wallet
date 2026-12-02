@@ -12,6 +12,9 @@ import { RatesBar } from '../components/dashboard/RatesBar'
 import { RecentActivity } from '../components/dashboard/RecentActivity'
 import { Button } from '../components/ui/Button'
 
+// Con esta cantidad de movimientos o menos, la lista es más baja que la tarjeta del asistente.
+const MAX_ITEMS_SHORT_LIST = 1
+
 export function DashboardPage() {
     const { user } = useAuth()
     const { status, balances, usdRates, change24h, transactions, error, refresh } = useWallet()
@@ -25,6 +28,10 @@ export function DashboardPage() {
     const sortedBalances = [...balances].sort(
         (a, b) => CURRENCY_CODES.indexOf(a.currency) - CURRENCY_CODES.indexOf(b.currency),
     )
+
+    // Lista corta: las dos tarjetas igualan altura. Lista larga: la tarjeta del asistente
+    // conserva su altura natural en vez de estirarse con la lista.
+    const isShortList = transactions.length <= MAX_ITEMS_SHORT_LIST
 
     return (
         <div className="space-y-6">
@@ -66,7 +73,7 @@ export function DashboardPage() {
                         ))}
                     </section>
 
-                    <div className="grid gap-6 lg:grid-cols-5">
+                    <div className={`grid gap-6 lg:grid-cols-5 ${isShortList ? '' : 'items-start'}`}>
                         <div className="lg:col-span-3">
                             <RecentActivity items={transactions} hidden={hidden} />
                         </div>
