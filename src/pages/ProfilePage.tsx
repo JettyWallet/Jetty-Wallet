@@ -1,4 +1,4 @@
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, LogOut } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { formatLongDate } from '../utils/dateTime'
@@ -12,7 +12,7 @@ const valueClass = 'mt-0.5 break-all text-sm font-bold text-navy sm:text-base'
 // Pantalla de perfil: solo lectura. Muestra los datos del usuario que ya
 // están en el contexto de autenticación (no hace ningún pedido al back).
 export function ProfilePage() {
-    const { user } = useAuth()
+    const { user, logout } = useAuth()
 
     if (!user) return null
 
@@ -74,6 +74,16 @@ export function ProfilePage() {
                     </div>
                 </dl>
             </section>
+
+            {/* Solo en celular: en escritorio "Cerrar sesión" está en el sidebar */}
+            <button
+                type="button"
+                onClick={logout}
+                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-navy/20 px-4 py-3 text-sm font-semibold text-navy transition hover:bg-navy/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-turquoise lg:hidden"
+            >
+                <LogOut size={16} aria-hidden="true" />
+                Cerrar sesión
+            </button>
         </div>
     )
 }
