@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom'
-import { LogOut } from 'lucide-react'
+import { ChevronRight, LogOut } from 'lucide-react'
 import { useAuth } from '../../hooks/useAuth'
+import { getInitials } from '../../utils/initials'
 import { Logo } from './Logo'
 import { NAV_ITEMS } from './navItems'
 
@@ -30,13 +31,24 @@ export function Sidebar() {
                 ))}
             </nav>
 
-            <div className="rounded-2xl bg-white/10 px-3 py-2">
-                <div className="flex items-center gap-2.5">
+            <div>
+                {/* El bloque del usuario es un link al perfil. El botón de cerrar sesión
+                    queda afuera: no se puede poner un botón dentro de un link. */}
+                <NavLink
+                    to="/dashboard/profile"
+                    aria-label={`Mi perfil: ${user?.name ?? ''}`}
+                    className={({ isActive }) =>
+                        `flex items-center gap-2.5 rounded-2xl border-2 px-3 py-2 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-turquoise ${isActive
+                            ? 'border-turquoise bg-white/15'
+                            : 'border-transparent bg-white/10 hover:bg-white/15'
+                        }`
+                    }
+                >
                     <span
                         aria-hidden="true"
                         className="grid size-8 shrink-0 place-items-center rounded-full bg-coral text-sm font-bold text-navy"
                     >
-                        {user?.name.charAt(0).toUpperCase()}
+                        {getInitials(user?.name ?? '', 1)}
                     </span>
                     {/* Nombre y email siempre completos: si no entran, saltan de renglón */}
                     <div className="min-w-0 flex-1">
@@ -52,7 +64,9 @@ export function Sidebar() {
                             )}
                         </p>
                     </div>
-                </div>
+                    <ChevronRight size={16} aria-hidden="true" className="shrink-0 text-white/60" />
+                </NavLink>
+
                 <button
                     type="button"
                     onClick={logout}
